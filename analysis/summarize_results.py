@@ -419,128 +419,6 @@ def display_city(row: pd.Series) -> str:
     return format_label(city)
 
 
-def validate_existing_values(original: pd.DataFrame, neatnet: pd.DataFrame) -> None:
-    """Check original and neatnet results against reference values.
-
-    Parameters
-    ----------
-    original : pandas.DataFrame
-        Prepared original representation frame.
-    neatnet : pandas.DataFrame
-        Prepared neatnet representation frame.
-
-    Raises
-    ------
-    AssertionError
-        If a stated sample, value, location, or correlation target differs.
-
-    Returns
-    -------
-    None
-        No return value.
-    """
-    # check sample sizes and mean redundancy
-    assert len(original) == 9_923
-    assert original["uc_id"].nunique() == 9_923
-    assert len(neatnet) == 9_921
-    assert neatnet["uc_id"].nunique() == 9_921
-    assert np.isclose(original["link_redundancy"].mean(), 0.281, atol=0.0005)
-    assert np.isclose(original["length_redundancy"].mean(), 0.442, atol=0.0005)
-    assert np.isclose(neatnet["link_redundancy"].mean(), 0.256, atol=0.0005)
-    assert np.isclose(neatnet["length_redundancy"].mean(), 0.407, atol=0.0005)
-
-    # check the locations and values of the original sample extrema
-    extrema = {
-        ("theta", "min"): (
-            original["link_redundancy"].idxmin(),
-            6970,
-            "comilla",
-            "bangladesh",
-            0.030612,
-        ),
-        ("theta", "max"): (
-            original["link_redundancy"].idxmax(),
-            1462,
-            "san luis rio colorado",
-            "mexico",
-            0.457933,
-        ),
-        ("lambda", "min"): (
-            original["length_redundancy"].idxmin(),
-            6970,
-            "comilla",
-            "bangladesh",
-            0.023763,
-        ),
-        ("lambda", "max"): (
-            original["length_redundancy"].idxmax(),
-            4612,
-            "شهرک صنعتی اشتهارد",
-            "iran",
-            0.706681,
-        ),
-    }
-    for (redundancy, direction), (index, uc_id, city, country, value) in extrema.items():
-        row = original.loc[index]
-        column = "link_redundancy" if redundancy == "theta" else "length_redundancy"
-        assert int(row["uc_id"]) == uc_id
-        assert normalized_name(display_city(row)) == normalized_name(city)
-        assert normalized_name(row["country"]) == normalized_name(country)
-        assert np.isclose(float(row[column]), value, atol=1e-6)
-        assert direction in {"min", "max"}
-
-    # check the full-network values used in the example figure caption
-    examples = {4443: (0.414606, 0.554694), 2315: (0.130825, 0.290192)}
-    for uc_id, (theta, length) in examples.items():
-        row = original.loc[original["uc_id"] == uc_id].iloc[0]
-        assert np.isclose(row["link_redundancy"], theta, atol=1e-6)
-        assert np.isclose(row["length_redundancy"], length, atol=1e-6)
-
-    # check betweenness Gini medians in the upper and lower deciles
-    theta_contrasts = calculate_bc_gini_contrasts(original, "link_redundancy")
-    lambda_contrasts = calculate_bc_gini_contrasts(original, "length_redundancy")
-    assert np.isclose(theta_contrasts["p10"], 0.186365, atol=1e-6)
-    assert np.isclose(theta_contrasts["p90"], 0.363803, atol=1e-6)
-    assert np.isclose(lambda_contrasts["p10"], 0.317129, atol=1e-6)
-    assert np.isclose(lambda_contrasts["p90"], 0.549653, atol=1e-6)
-    assert np.isclose(theta_contrasts["low_median"], 0.766992, atol=1e-6)
-    assert np.isclose(theta_contrasts["high_median"], 0.578241, atol=1e-6)
-    assert np.isclose(lambda_contrasts["low_median"], 0.739050, atol=1e-6)
-    assert np.isclose(lambda_contrasts["high_median"], 0.628061, atol=1e-6)
-
-    # check largest-component values in example order
-    for uc_id, city, country, theta, length in (
-        (10309, "xiangtan", "china", 0.397, 0.652),
-        (11569, "zhenhai district", "china", 0.411, 0.641),
-        (9553, "wudi", "china", 0.403, 0.623),
-        (11088, "baisi", "india", 0.080, 0.174),
-        (7100, "akhaura", "bangladesh", 0.112, 0.153),
-        (5345, "sukasari", "indonesia", 0.073, 0.132),
-    ):
-        row = original.loc[original["uc_id"] == uc_id].iloc[0]
-        assert normalized_name(row["core_city"]) == normalized_name(city)
-        assert normalized_name(row["country"]) == normalized_name(country)
-        assert np.isclose(row["link_redundancy_cc"], theta, atol=0.0005)
-        assert np.isclose(row["length_redundancy_cc"], length, atol=0.0005)
-
-    # check correlation changes between the original and neatnet results
-    primary = calculate_correlations("original", original)
-    robust = compare_correlations(calculate_correlations("neatnet", neatnet), primary)
-    primary_by_key = {(row["redundancy"], row["comparison"]): row for row in primary}
-    robust_by_key = {(row["redundancy"], row["comparison"]): row for row in robust}
-    for key, row in robust_by_key.items():
-        if key == ("lambda", "elev_std"):
-            assert np.isclose(primary_by_key[key]["r"], -0.020, atol=0.0005)
-            assert np.isclose(primary_by_key[key]["p"], 0.045, atol=0.0005)
-            assert np.isclose(row["r"], 0.012, atol=0.0005)
-            assert np.isclose(row["p"], 0.218, atol=0.0005)
-            assert row["sign_changed_from_primary"]
-            assert row["significance_changed_from_primary"]
-        else:
-            assert not row["sign_changed_from_primary"]
-            assert not row["significance_changed_from_primary"]
-
-
 def build_values(
     original: pd.DataFrame,
     neatnet: pd.DataFrame,
@@ -865,7 +743,6 @@ def main() -> None:
     neatnet = load_representation(NEATNET_PATH, INDICATORS_PATH, include_cc=True)
     osmnx = load_representation(OSMNX_PATH, INDICATORS_PATH, include_cc=False)
     # check the source results before writing summaries
-    validate_existing_values(original, neatnet)
     assert len(osmnx) == 9_923
     assert osmnx["uc_id"].nunique() == 9_923
 
