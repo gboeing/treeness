@@ -9,76 +9,67 @@ from matplotlib.figure import Figure
 
 
 def create_figure() -> Figure:
-    """Plot square and triangular street networks.
+    """Plot square and triangular street networks without distortion.
 
     Returns
     -------
     matplotlib.figure.Figure
-        Square and triangular lattice panels with streets clipped at the edges.
+        Two lattice panels with equal axis scales and square crop boundaries.
     """
-    # use reference image coordinates for both panel layout and node positions
-    width, height = 1774, 887
-    top, bottom = 127, 722
-    panel_bounds = [(131, 757), (995, 1625)]
-    node_origins = [(165, 170), (1027, 168.5)]
-    node_spacings = [(139.25, 126.25), (142, 126)]
-    fig, axes = plt.subplots(1, 2, figsize=(width / 100, height / 100), dpi=100, facecolor="w")
+    fig, axes = plt.subplots(1, 2, figsize=(10, 5), facecolor="w")
+    graphs = [nx.grid_2d_graph(9, 9), nx.triangular_lattice_graph(8, 16)]
 
-    for i, ax in enumerate(axes):
-        left, right = panel_bounds[i]
-        x_origin, y_origin = node_origins[i]
-        x_spacing, y_spacing = node_spacings[i]
-
-        # extend the graphs beyond the crop to show that streets continue
+    for i, (ax, G) in enumerate(zip(axes, graphs, strict=True)):
         if i == 0:
-            G = nx.grid_2d_graph(9, 9)
             pos = {node: node for node in G}
-            row_height = 1
+            center_y = 4
+            padding = 0.25
         else:
-            G = nx.triangular_lattice_graph(8, 16)
             pos = nx.get_node_attributes(G, "pos")
-            row_height = sqrt(3) / 2
-        # map lattice coordinates to image coordinates with two extra rows
-        # and columns above and left of the first visible node
-        pos = {
-            node: (x_origin + (x - 2) * x_spacing, y_origin + (y / row_height - 2) * y_spacing)
-            for node, (x, y) in pos.items()
-        }
+            center_y = 2 * sqrt(3)
+            padding = 0.2
 
-        # position the panels to retain the margins and gap
-        ax.set_position(
-            (
-                left / width,
-                (height - bottom) / height,
-                (right - left) / width,
-                (bottom - top) / height,
-            )
-        )
+        # show five node columns with short streets extending to the crop
+        left, right = 2 - padding, 6 + padding
+        half_width = (right - left) / 2
+        bottom, top = center_y - half_width, center_y + half_width
         ax.set_xlim(left, right)
-        # reverse y to measure down from the top of the image
         ax.set_ylim(bottom, top)
+        ax.set_aspect("equal")
         ax.set_axis_off()
 
-        # clip streets at the panel edges without drawing a border
+        # draw larger graphs and let the axes clip all streets at the boundary
         for u, v in G.edges:
             x1, y1 = pos[u]
             x2, y2 = pos[v]
             ax.plot(
-                [x1, x2], [y1, y2], color="black", linewidth=3.4, solid_capstyle="butt", zorder=1
+                [x1, x2],
+                [y1, y2],
+                color="black",
+                linewidth=2,
+                solid_capstyle="butt",
+                zorder=1,
             )
 
-        # mark intersections without adding nodes at the crop boundary
+        # draw dots only at intersections inside the crop
         for x, y in pos.values():
-            if left < x < right and top < y < bottom:
+            if left < x < right and bottom < y < top:
                 ax.plot(
-                    x, y, marker="o", markersize=17.3, markeredgewidth=0, color="black", zorder=2
+                    x,
+                    y,
+                    marker="o",
+                    markersize=10,
+                    markeredgewidth=0,
+                    color="black",
+                    zorder=2,
                 )
 
+    fig.tight_layout(pad=0, w_pad=3)
     return fig
 
 
 if __name__ == "__main__":
-    fig_dir = Path(__file__).resolve().parents[1] / "paper" / "latex"
+    fig_dir = Path("../paper/latex/")
     fig = create_figure()
     fig.savefig(fig_dir / "fig_lattices.pdf", facecolor="w", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)

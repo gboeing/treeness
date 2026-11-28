@@ -10,14 +10,14 @@ import numpy as np
 import pandas as pd
 from scipy.stats import linregress
 
-INDICATORS_PATH = Path("analysis/data/indicators-all.csv")
+INDICATORS_PATH = Path("data/indicators-all.csv")
 GDP_PATH = Path("/data/snm/inputs/GHS_UCDB_GLOBE_R2024A_V1_1/GHS_UCDB_GLOBE_R2024A.gpkg")
-ORIGINAL_PATH = Path("analysis/data/treeness-results.csv")
-NEATNET_PATH = Path("analysis/data/treeness-results_neat.csv")
-OSMNX_PATH = Path("analysis/data/treeness-results_osmnx.csv")
-VALUES_PATH = Path("analysis/data/pnas-v2-values.csv")
-CORRELATIONS_PATH = Path("analysis/data/pnas-v2-correlations.csv")
-SUMMARY_PATH = Path("analysis/data/pnas-v2-summary.txt")
+ORIGINAL_PATH = Path("data/treeness-results.csv")
+NEATNET_PATH = Path("data/treeness-results_neat.csv")
+OSMNX_PATH = Path("data/treeness-results_osmnx.csv")
+VALUES_PATH = Path("data/pnas-v2-values.csv")
+CORRELATIONS_PATH = Path("data/pnas-v2-correlations.csv")
+SUMMARY_PATH = Path("data/pnas-v2-summary.txt")
 FIGURE_1_IDS = (10309, 11569, 9553, 11088, 7100, 5345)
 CORRELATION_FIELDS = [
     "representation",
