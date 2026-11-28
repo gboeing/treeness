@@ -51,23 +51,10 @@ def calculate_stats(G):
 
 
 def add_missing_edge_lengths(G):
-    # expect G to be projected, so we use euclidean distance
-    # todo: can we use edge.geometry.length attribute instead, in case
-    # neatnet gives us a curving new geometry back?
-    missing = [
-        (u, v, k)
-        for u, v, k, d in G.edges(keys=True, data=True)
-        if np.isnan(d.get("length", np.nan))
-    ]
-    if len(missing) > 0:
-        x = G.nodes(data="x")
-        y = G.nodes(data="y")
-        c = np.array([(y[u], x[u], y[v], x[v]) for u, v, k in missing])
-        dists = ox.distance.euclidean(c[:, 0], c[:, 1], c[:, 2], c[:, 3])
-        dists[np.isnan(dists)] = 0
-        missing_edge_lengths = dict(zip(missing, dists, strict=True))
-        nx.set_edge_attributes(G, values=missing_edge_lengths, name="length")
-
+    # geometries are projected in meters and supplied by to_undirected
+    for _, _, data in G.edges(data=True):
+        if np.isnan(data.get("length", np.nan)):
+            data["length"] = data["geometry"].length
     return G
 
 
@@ -108,7 +95,7 @@ args = ((fp,) for fp in filepaths)
 print(ox.ts(), f"There are {len(filepaths):,} total GraphML files")
 
 # multiprocess the queue
-with mp.get_context().Pool(cpus) as pool:
+with mp.get_context("fork").Pool(cpus) as pool:
     results = pool.starmap_async(process_graph, args).get()
 
 cols = [

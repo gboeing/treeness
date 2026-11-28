@@ -36,7 +36,7 @@ def neat(fp):
 
 
 if cpus > 1:
-    with mp.get_context().Pool(cpus) as pool:
+    with mp.get_context("fork").Pool(cpus) as pool:
         pool.starmap_async(neat, args).get()
 else:
     for fp in filepaths:

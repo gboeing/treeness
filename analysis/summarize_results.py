@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Calculate revision statistics and robustness summaries."""
+"""Summarize results and robustness checks."""
 
 import csv
 import sqlite3
@@ -15,10 +15,10 @@ GDP_PATH = Path("/data/snm/inputs/GHS_UCDB_GLOBE_R2024A_V1_1/GHS_UCDB_GLOBE_R202
 ORIGINAL_PATH = Path("data/treeness-results.csv")
 NEATNET_PATH = Path("data/treeness-results_neat.csv")
 OSMNX_PATH = Path("data/treeness-results_osmnx.csv")
-VALUES_PATH = Path("data/pnas-v2-values.csv")
-CORRELATIONS_PATH = Path("data/pnas-v2-correlations.csv")
-SUMMARY_PATH = Path("data/pnas-v2-summary.txt")
-FIGURE_1_IDS = (10309, 11569, 9553, 11088, 7100, 5345)
+VALUES_PATH = Path("data/summary-values.csv")
+CORRELATIONS_PATH = Path("data/robustness-correlations.csv")
+SUMMARY_PATH = Path("data/summary.txt")
+EXAMPLE_IDS = (10309, 11569, 9553, 11088, 7100, 5345)
 CORRELATION_FIELDS = [
     "representation",
     "redundancy",
@@ -375,7 +375,7 @@ def normalized_name(value: object) -> str:
     return "".join(character for character in decomposed if character.isalnum())
 
 
-def manuscript_label(value: object) -> str:
+def format_label(value: object) -> str:
     """Format a source identifier as a readable label.
 
     Parameters
@@ -404,7 +404,7 @@ def display_city(row: pd.Series) -> str:
     Returns
     -------
     str
-        Manuscript-ready city label for the revision outputs.
+        Formatted city label for the summary outputs.
     """
     city = str(row["core_city"]).strip()
     uc_names_value = row["uc_names"]
@@ -416,7 +416,7 @@ def display_city(row: pd.Series) -> str:
     if uc_names and ";" not in uc_names:
         return uc_names
     # format the core city identifier as a readable label
-    return manuscript_label(city)
+    return format_label(city)
 
 
 def validate_existing_values(original: pd.DataFrame, neatnet: pd.DataFrame) -> None:
@@ -508,7 +508,7 @@ def validate_existing_values(original: pd.DataFrame, neatnet: pd.DataFrame) -> N
     assert np.isclose(lambda_contrasts["low_median"], 0.739050, atol=1e-6)
     assert np.isclose(lambda_contrasts["high_median"], 0.628061, atol=1e-6)
 
-    # check largest-component values in Figure 1 order
+    # check largest-component values in example order
     for uc_id, city, country, theta, length in (
         (10309, "xiangtan", "china", 0.397, 0.652),
         (11569, "zhenhai district", "china", 0.411, 0.641),
@@ -546,7 +546,7 @@ def build_values(
     neatnet: pd.DataFrame,
     osmnx: pd.DataFrame,
 ) -> list[dict[str, object]]:
-    """Collect reference values and results for the revision.
+    """Collect reference values and summary statistics.
 
     Parameters
     ----------
@@ -560,7 +560,7 @@ def build_values(
     Returns
     -------
     list[dict[str, object]]
-        Unique ``item`` and ``value`` rows for the v2 values CSV.
+        Unique ``item`` and ``value`` rows for the summary values CSV.
     """
     rows: list[dict[str, object]] = []
     # store lattice references and representation summaries
@@ -641,20 +641,20 @@ def build_values(
             [
                 {"item": f"{label}_uc_id", "value": int(row["uc_id"])},
                 {"item": f"{label}_city", "value": display_city(row)},
-                {"item": f"{label}_country", "value": manuscript_label(row["country"])},
+                {"item": f"{label}_country", "value": format_label(row["country"])},
                 {"item": f"{label}_value", "value": row[column]},
             ]
         )
 
-    # record largest-component values in Figure 1 order
-    for uc_id in FIGURE_1_IDS:
+    # record largest-component values in example order
+    for uc_id in EXAMPLE_IDS:
         row = original.loc[original["uc_id"] == uc_id].iloc[0]
         rows.extend(
             [
-                {"item": f"figure_1_{uc_id}_city", "value": display_city(row)},
-                {"item": f"figure_1_{uc_id}_country", "value": manuscript_label(row["country"])},
-                {"item": f"figure_1_{uc_id}_theta_cc", "value": row["link_redundancy_cc"]},
-                {"item": f"figure_1_{uc_id}_lambda_cc", "value": row["length_redundancy_cc"]},
+                {"item": f"example_{uc_id}_city", "value": display_city(row)},
+                {"item": f"example_{uc_id}_country", "value": format_label(row["country"])},
+                {"item": f"example_{uc_id}_theta_cc", "value": row["link_redundancy_cc"]},
+                {"item": f"example_{uc_id}_lambda_cc", "value": row["length_redundancy_cc"]},
             ]
         )
     # check that each output item has a unique name
@@ -663,7 +663,7 @@ def build_values(
 
 
 def write_values(path: Path, rows: list[dict[str, object]]) -> None:
-    """Write revision values to a two-column CSV.
+    """Write summary values to a two-column CSV.
 
     Parameters
     ----------
@@ -747,12 +747,12 @@ def build_summary(
         lines.append(f"{label}: theta={value:.6f}; lambda={value:.6f} (unit-length edges)")
 
     lines.append("")
-    lines.append("Figure 1 cases")
-    for uc_id in FIGURE_1_IDS:
-        # report largest-component values in Figure 1 order
+    lines.append("Example networks")
+    for uc_id in EXAMPLE_IDS:
+        # report largest-component values in example order
         row = original.loc[original["uc_id"] == uc_id].iloc[0]
         lines.append(
-            f"UC {uc_id}: {display_city(row)}, {manuscript_label(row['country'])}; "
+            f"UC {uc_id}: {display_city(row)}, {format_label(row['country'])}; "
             f"theta_CC={row['link_redundancy_cc']:.3f}; "
             f"lambda_CC={row['length_redundancy_cc']:.3f}"
         )
@@ -779,7 +779,7 @@ def build_summary(
         index = original[column].idxmin() if "minimum" in label else original[column].idxmax()
         row = original.loc[index]
         lines.append(
-            f"{label}: {display_city(row)}, {manuscript_label(row['country'])}, "
+            f"{label}: {display_city(row)}, {format_label(row['country'])}, "
             f"UC {int(row['uc_id'])}; "
             f"value={row[column]:.6f}"
         )
@@ -853,7 +853,7 @@ def write_summary(path: Path, summary: str) -> None:
 
 
 def main() -> None:
-    """Calculate and save revision statistics.
+    """Calculate and save summary statistics.
 
     Returns
     -------
