@@ -6,7 +6,7 @@ Boeing, G. 2027. "A City Is Sometimes Kind of a Tree." _Proceedings of the Natio
 
 ## Input data
 
-This repo contains the project's analysis code. The input data for this code includes (download those files and place them in the data folder):
+This repo contains the project's analysis code. The input data for this code includes (download those files and update the input paths in the analysis code):
 
 - Street network models and urban indicators files from
 [street-network-models](https://github.com/gboeing/street-network-models)
