@@ -15,7 +15,7 @@ import pandas as pd
 # load source GraphML files from the model directory
 # read and write other files relative to the analysis folder
 INPUT_ROOT = Path("/data/snm/models/graphml")
-INDICATORS_PATH = Path("data/indicators-all.csv")
+INDICATORS_PATH = Path("data/indicators.csv")
 OUTPUT_PATH = Path("data/treeness-results_osmnx.csv")
 FAILURE_LOG_PATH = Path("data/treeness-results_osmnx-failures.csv")
 # set each node buffer radius in meters

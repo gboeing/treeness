@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import linregress
 
-INDICATORS_PATH = Path("data/indicators-all.csv")
+INDICATORS_PATH = Path("data/indicators.csv")
 GDP_PATH = Path("/data/snm/inputs/GHS_UCDB_GLOBE_R2024A_V1_1/GHS_UCDB_GLOBE_R2024A.gpkg")
 ORIGINAL_PATH = Path("data/treeness-results.csv")
 NEATNET_PATH = Path("data/treeness-results_neat.csv")
