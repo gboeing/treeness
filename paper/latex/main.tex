@@ -39,8 +39,8 @@
 \newcommand{\myname}{Geoff Boeing}
 \newcommand{\myorcid}{0000-0003-1851-6411}  % chktex 8
 \newcommand{\myaffiliation}{Department of Urban Planning and Spatial Analysis\\University of Southern California}
-\newcommand{\paperdate}{\monthyeardate\today}
-\newcommand{\papercitation}{Boeing, G. \the\year{}. \papertitle. \textit{Proceedings of the National Academy of Sciences} 124, e2626133124. \href{https://doi.org/10.1073/pnas.2626133124}{doi:10.1073/pnas.2626133124}}
+\newcommand{\paperdate}{January 2027}
+\newcommand{\papercitation}{Boeing, G. 2027. \papertitle. \textit{Proceedings of the National Academy of Sciences} 124, e2626133124. \href{https://doi.org/10.1073/pnas.2626133124}{doi:10.1073/pnas.2626133124}}
 \newcommand{\paperkeywords}{Network Science, Street Networks, Transportation Engineering, Urban Geography, Urban Planning, Urban Resilience}
 
 % location of figure files, via graphicx package
@@ -173,15 +173,15 @@ For cross-domain context with other kinds of transport networks, the Paris subwa
 
 \subsection{Empirical Street Network Treeness}
 
-\autoref{tab:treeness_descriptive} presents descriptive statistics for our two indicators of treeness. Comilla, Bangladesh has the minimum $\theta$ and $\lambda$ (0.031 and 0.024 respectively), San Luis Río Colorado, Mexico has the maximum $\theta$ (0.458), and Eshtehard, Iran has the maximum $\lambda$ (0.707).
+\autoref{tab:treeness_descriptive} presents descriptive statistics for both treeness indicators. Comilla, Bangladesh has the minimum $\theta$ and $\lambda$ (0.031 and 0.024, respectively), San Luis Río Colorado, Mexico has the maximum $\theta$ (0.458), and Eshtehard, Iran has the maximum $\lambda$ (0.707).
 
-Across all the world's urban areas, the link redundancy, $\theta$, ranges empirically from 0.031--0.458 with a mean of 0.281, a median of 0.288, and a standard deviation of 0.068. This indicates that only 28\% of the edges in the average urban street network would have to be removed to reduce it to its spanning tree. In other words, the MST comprises nearly three-quarters of the total street segments of a typical city (this is a structural measure, rather than traffic-weighted). In fact, the maximum observed $\theta$ of 0.458 means that \textit{every} street network in the world is more tree-like than the reference point $\theta$ values reported in \autoref{sec:findings_reference_points}.
+Across all the world's urban areas, the link redundancy, $\theta$, ranges empirically from 0.031--0.458 with a mean of 0.281, a median of 0.288, and a standard deviation of 0.068. This indicates that only 28\% of the edges in the average urban street network would have to be removed to reduce it to its spanning tree. In other words, the MST comprises nearly three-quarters of the total street segments of a typical city (this is a structural measure, rather than traffic-weighted). In fact, the maximum observed $\theta$ of 0.458 means that \textit{every} street network in the world is more tree-like than the (nonzero) reference point $\theta$ values reported in \autoref{sec:findings_reference_points}.
 
 \begin{table*}[!tb]
   \footnotesize
   \centering
   \caption{Descriptive statistics for the street network treeness indicators, $\theta$ (link redundancy) and $\lambda$ (length redundancy), across all of the world's urban areas and disaggregated by geographical region.}\label{tab:treeness_descriptive}
-  \begin{tabular}{lrrrrrrrr}
+  \begin{tabular}{@{}lrrrrrrrr@{}}
     \toprule
                             & \multicolumn{4}{c}{Link Redundancy ($\theta$)} & \multicolumn{4}{c}{Length Redundancy ($\lambda$)} \\
                             & Min                                            & Mean  & Median & Max   & Min   & Mean  & Median & Max \\
@@ -221,7 +221,7 @@ Similarly, the length redundancy, $\lambda$, ranges empirically from 0.024--0.70
   \caption{Relationships between the street network treeness indicators, $\theta$ (link redundancy) and $\lambda$ (length redundancy), and other variables (units/descriptions in \autoref{sec:methods_analysis}) across all of the world's urban areas. Correlation coefficients ($r$) are shown with statistical significance (* $p < 0.05$, *** $p < 0.001$).}\label{fig:scatter_regressions}
 \end{figure*}
 
-\autoref{fig:histogram_indicators} illustrates the statistical distributions of $\theta$ and $\lambda$ across all the urban areas. It reveals a particularly interesting property of treeness at the urban scale: both histograms are sharply peaked with narrow tails and zero extreme outliers (observations beyond $3\times$ the interquartile range). In fact, their coefficients of variation are just 0.242 ($\theta$) and 0.205 ($\lambda$). These are bounded indicators, but the observations cluster fairly tightly around their mean. In other words, the treeness of urban street networks has a characteristic scale despite the scale-invariance of city size and the wide variety of urban forms and contexts.
+\autoref{fig:histogram_indicators} illustrates the statistical distributions of $\theta$ and $\lambda$ across all the urban areas. It reveals a particularly interesting property of treeness at the urban scale: both histograms are sharply peaked with narrow tails and zero extreme outliers (observations beyond $3\times$ the interquartile range). In fact, their coefficients of variation are just 0.242 ($\theta$) and 0.205 ($\lambda$). These are bounded indicators, but the observations cluster fairly tightly around their mean. In other words, the treeness of urban street networks has a characteristic scale despite the scale invariance of city size and the wide variety of urban forms and contexts.
 
 In spite of this characteristic scale, there are some differences in different parts of the world (\autoref{tab:treeness_descriptive}). For example, Latin American and Caribbean cities have the highest mean $\theta$ and $\lambda$ values, while Oceania has the lowest. However, except for Oceania, all regions' means fall within one standard deviation of both indicators' worldwide means. Among megacities with at least 10 million residents, Buenos Aires is the least tree-like urban area by link redundancy ($\theta=0.415$) and Bangkok is the most ($\theta=0.131$). \autoref{fig:ba_vs_bangkok} shows typical neighborhoods in each to illustrate why: like many Latin American cities, Buenos Aires has a lattice-like grid across the city, whereas much of Bangkok epitomizes a tree with its dendritic, branching dead-ends.
 
@@ -259,10 +259,10 @@ This approaches $2 / 3$ as $n \to \infty$. Though it would be expensive, quasipl
 
 Yet \textit{all} of the world's street networks fall \textit{well} below this theoretical reference point. Why? If we combine Equations~\ref{eq:avg_node_degree} and~\ref{eq:max_planar_edges}, we can see that a maximally connected planar graph has $\langle k \rangle \to 6$ as $n \to \infty$. Although real-world street networks certainly \textit{could} be built with many nonplanar links---or even as block triangulations---they rarely \textit{are} because 5- and 6-way intersections complicate traffic control, navigation, and urban design. Avoiding such complexities may be a rational choice, but it is a choice nonetheless.
 
-Another common idealized reference point is a perfect grid, where $\langle k \rangle \to 4$ and therefore $m_{\text{grid}} = 2n$, per \autoref{eq:avg_node_degree}. Thus, if we substitute $m_{\text{grid}}$ into \autoref{eq:link_redundancy_2}, we can find the asymptotic $\theta$ of a perfect grid:
+Another common idealized reference point is a perfect grid, where $\langle k \rangle \to 4$ and therefore $m_{\text{grid}} \sim 2n$, per \autoref{eq:avg_node_degree}. Thus, if we substitute $m_{\text{grid}}$ into \autoref{eq:link_redundancy_2}, we can find the asymptotic $\theta$ of a perfect grid:
 
 \begin{equation}
-  \theta_{\text{grid}} = 1 - \frac{n - 1}{2n} = \frac{n + 1}{2n}
+  \theta_{\text{grid}} \approx 1 - \frac{n - 1}{2n} = \frac{n + 1}{2n}
 \end{equation}
 
 which approaches $1/2$ as $n \to \infty$. Note this is just a reference value for one common idealized design rather than a strict upper bound for real street networks, which could substantially exceed it as discussed above. Yet no urban-scale street network in the world---not even an outlier---reaches this reference value, let alone the reference value of $2/3$ for a maximally connected planar graph.
@@ -351,7 +351,7 @@ Beyond pure topology, we also calculate a geometric indicator---the length redun
 
 where $L_T$ is as defined in \autoref{eq:total_edge_length} and $L$ is the equivalent total length of $G$. Note the mathematical correspondence between Equations~\ref{eq:link_redundancy_2} and~\ref{eq:length_redundancy}. Both $\theta$ and $\lambda$ are bounded by
 $\left[0, 1\right)$,  % chktex 9
-assuming $m > 0$ and $L > 0$ for any nontrivial real-world network. These are both indicators of treeness, where $\theta = \lambda = 0$ indicates a perfect tree and higher values indicate divergence away toward greater redundancy.
+assuming $m > 0$ and $L > 0$ for any nontrivial real-world network. These are both indicators of treeness, where $\theta = \lambda = 0$ indicates a perfect tree (or forest) and higher values indicate divergence away toward greater redundancy.
 
 \subsection{Statistical Analysis}\label{sec:methods_analysis}
 
@@ -369,9 +369,13 @@ First, we test two alternative intersection representations. For (1), we topolog
 
 For (3), urban street networks are usually fully connected in the real world: you can reach any node from any other node. However, controlled access points, ferries, and the imposition of an artificial perimeter on the graph can produce disconnected components. If this happens, the MST of the full graph is technically a minimum spanning forest instead. The $c$ in~\autoref{eq:circuit_rank} ensures that separation into components is not itself counted as redundancy. Disconnected fragments or omitted links can nevertheless change the normalized indicators by changing the observed edges and lengths, with no predetermined direction. Therefore, we recalculate $\theta$ and $\lambda$ on each graph's largest component as a sensitivity test.
 
+\section*{Declarations}
+
+The data and code used in this study are available from \url{https://github.com/gboeing/treeness}. The author received no specific funding for this research. The author declares no competing interests.
+
 \section*{Acknowledgments}
 
-Various early stages of this research were presented in talks at Harvard University, the London School of Economics, UCL CASA, the University of Liverpool, New York University, the University of Pennsylvania, the Complexity Science Hub in Vienna, Charles University in Prague, the University of Zurich, the ISI Foundation in Turin, and the University of Helsinki. I am grateful for all the feedback from these audiences that helped me shape these ideas. All data and code used in this study are available at \url{https://github.com/gboeing/treeness}.
+Various early stages of this research were presented in talks at Harvard University, the London School of Economics, UCL CASA, the University of Liverpool, New York University, the University of Pennsylvania, the Complexity Science Hub in Vienna, Charles University in Prague, the University of Zurich, the ISI Foundation in Turin, and the University of Helsinki. I am grateful for all the feedback from these audiences that helped me shape these ideas.
 
 % print the footnotes as endnotes, if any exist
 \IfFileExists{\jobname.ent}{\theendnotes}{}
