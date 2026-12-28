@@ -40,8 +40,8 @@
 \newcommand{\myorcid}{0000-0003-1851-6411}  % chktex 8
 \newcommand{\myaffiliation}{Department of Urban Planning and Spatial Analysis\\University of Southern California}
 \newcommand{\paperdate}{\monthyeardate\today}
-\newcommand{\papercitation}{Boeing, G. \the\year{}. \papertitle. Under review at \textit{Journal Name}.}
-\newcommand{\paperkeywords}{Network Science, Street Networks, Transportation Engineering, Urban Geography, Urban Planning}
+\newcommand{\papercitation}{Boeing, G. \the\year{}. \papertitle. \textit{Proceedings of the National Academy of Sciences} 124, e2626133124. \href{https://doi.org/10.1073/pnas.2626133124}{doi:10.1073/pnas.2626133124}}
+\newcommand{\paperkeywords}{Network Science, Street Networks, Transportation Engineering, Urban Geography, Urban Planning, Urban Resilience}
 
 % location of figure files, via graphicx package
 \graphicspath{{.}}
@@ -79,12 +79,17 @@ right=4cm}
 
 \begin{document}
 
-\title{\papertitle}%\footnote{Preprint of: \papercitation}}
+\title{\papertitle}
 \author[]{\myname~\orcidlink{\myorcid}}
 \affil[]{\myaffiliation}
 \date{\paperdate}
 
 \maketitle
+
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext[0]{Preprint of: \papercitation}
+\endgroup
 
 \begin{abstract}
 
