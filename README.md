@@ -2,7 +2,7 @@
 
 ## Citation
 
-Boeing, G. 2027. "A City Is Sometimes Kind of a Tree." _Proceedings of the National Academy of Sciences_, in press.
+Boeing, G. 2027. A City Is Sometimes Kind of a Tree. _Proceedings of the National Academy of Sciences_ 124, e2626133124. [doi:10.1073/pnas.2626133124](https://doi.org/10.1073/pnas.2626133124)
 
 ## Input data
 

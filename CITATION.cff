@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the following article."
+type: software
+title: "A City Is Sometimes Kind of a Tree"
+authors:
+  - family-names: Boeing
+    given-names: Geoff
+    orcid: "https://orcid.org/0000-0003-1851-6411"
+repository-code: "https://github.com/gboeing/treeness"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A City Is Sometimes Kind of a Tree"
+  authors:
+    - family-names: Boeing
+      given-names: Geoff
+      orcid: "https://orcid.org/0000-0003-1851-6411"
+  journal: "Proceedings of the National Academy of Sciences"
+  year: 2027
+  volume: 124
+  start: "e2626133124"
+  doi: "10.1073/pnas.2626133124"
